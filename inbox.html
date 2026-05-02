@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O&A Master Events - Inbox</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at top left, #00ff7f 0%, #002200 40%, #000000 100%);
+            min-height: 100vh;
+            color: #e2f7ef;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: rgba(0, 50, 30, 0.95);
+            padding: 20px;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.4);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: width 0.3s ease;
+        }
+
+        .sidebar .sidebar-toggle {
+            background: transparent;
+            border: none;
+            color: #d9f7e1;
+            cursor: pointer;
+            margin-bottom: 20px;
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+            font-size: 1.2rem;
+        }
+
+        .sidebar .sidebar-toggle i {
+            font-size: 1.2rem;
+        }
+
+        .sidebar h1 {
+            font-size: 1.8rem;
+            margin: 0 0 10px;
+            color: #ccffdd;
+            font-weight: 900;
+            text-align: center;
+        }
+
+        .sidebar p {
+            margin: 0 0 30px;
+            color: #a7ffca;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .sidebar nav {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .sidebar .nav-btn {
+            background: linear-gradient(135deg, #009966, #003300);
+            border: 1px solid rgba(255,255,255,0.12);
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+            padding: 15px 20px;
+            font-weight: 700;
+            border-radius: 18px;
+            color: #d9f7e1;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .sidebar .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
+            background: linear-gradient(135deg, #00ff7f, #33cc99);
+            color: #002200;
+        }
+
+        .sidebar .nav-btn.active {
+            background: linear-gradient(135deg, #00ff7f, #33cc99);
+            color: #002200;
+        }
+
+        .sidebar .nav-btn.logout-btn {
+            background: linear-gradient(135deg, #cc3333, #660000);
+        }
+
+        .sidebar .nav-btn.logout-btn:hover {
+            background: linear-gradient(135deg, #ff4d4d, #cc0000);
+            color: #fff;
+        }
+
+        .sidebar .nav-btn i {
+            margin-right: 10px;
+        }
+
+        .sidebar.collapsed {
+            width: 80px;
+        }
+
+        .sidebar.collapsed h1,
+        .sidebar.collapsed p {
+            display: none;
+        }
+
+        .sidebar.collapsed nav {
+            gap: 8px;
+        }
+
+        .sidebar.collapsed .nav-btn {
+            padding: 12px;
+        }
+
+        .sidebar.collapsed .nav-btn span {
+            display: none;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 20px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #ccffdd;
+            margin: 0 0 10px;
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: #a7ffca;
+            margin: 0;
+        }
+
+        .contact-section {
+            background: rgba(0, 60, 30, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(0,255,128,0.2);
+            text-align: center;
+        }
+
+        .contact-section h3 {
+            color: #ccffdd;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .contact-info {
+            color: #cdeed2;
+        }
+
+        .contact-info p {
+            margin: 8px 0;
+            font-size: 1rem;
+        }
+
+        .inbox-section h2 {
+            color: #eafcf4;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .inbox-date {
+            color: #a7ffca;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .sheet-history-card {
+            background: rgba(0, 60, 30, 0.95);
+            border: 1px solid rgba(0,255,128,0.2);
+            border-radius: 15px;
+            margin-bottom: 20px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .sheet-history-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            border-color: #00ff7f;
+        }
+
+        .sheet-history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .sheet-history-title {
+            font-weight: 700;
+            color: #d9ffea;
+            font-size: 1.1rem;
+        }
+
+        .sheet-history-closed {
+            color: #b8f8d4;
+            font-size: 0.9rem;
+        }
+
+        .sheet-history-body p {
+            margin: 4px 0;
+            color: #cdeed2;
+            font-size: 0.95rem;
+        }
+
+        .sheet-history-body button {
+            margin-top: 10px;
+            background: linear-gradient(135deg, #00cc66, #007a44);
+            padding: 8px 16px;
+            border-radius: 15px;
+            border: none;
+            color: #e9fff1;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .sheet-history-body button:hover {
+            background: linear-gradient(135deg, #00ff7f, #33cc99);
+            transform: translateY(-1px);
+        }
+
+        .no-sheets {
+            text-align: center;
+            color: #a7ffca;
+            font-size: 1.2rem;
+            padding: 40px;
+        }
+
+        .print-paper {
+            display: none;
+            background: rgba(0, 40, 20, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 30px;
+            border: 1px solid rgba(0,255,128,0.2);
+        }
+
+        .print-paper h1 {
+            color: #ccffdd;
+            margin-bottom: 10px;
+            text-align: center;
+            font-size: 2rem;
+        }
+
+        .print-paper .subtitle {
+            text-align: center;
+            color: #a7ffca;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .print-paper .contact {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #cdeed2;
+        }
+
+        .print-paper p {
+            color: #cdeed2;
+            margin: 10px 0;
+        }
+
+        .print-paper table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .print-paper th, .print-paper td {
+            border: 1px solid rgba(0,255,128,0.2);
+            padding: 12px;
+            text-align: left;
+            color: #e9fff1;
+        }
+
+        .print-paper th {
+            background: rgba(0,80,40,0.95);
+            color: #f0fff5;
+        }
+
+        .print-btn {
+            background: linear-gradient(135deg, #008855, #004d1a);
+            color: #e9fff1;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .print-btn:hover {
+            background: linear-gradient(135deg, #00ff7f, #007a44);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 10px;
+            }
+
+            .sidebar nav {
+                flex-direction: row;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .main-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle sidebar"><i class="fas fa-bars"></i></button>
+        <h1>O&A Master Events</h1>
+        <p>Professional Event Management Services</p>
+        <nav>
+            <a href="home.html" class="nav-btn"><i class="fas fa-home"></i><span>Home</span></a>
+            <a href="daily-sheet.html" class="nav-btn"><i class="fas fa-calendar-day"></i><span>Daily Sheet</span></a>
+            <a href="inbox.html" class="nav-btn active"><i class="fas fa-inbox"></i><span>Inbox</span></a>
+            <a href="#" class="nav-btn logout-btn" onclick="logout(); return false;"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <div class="page-header">
+            <h1 class="page-title">O&A Master Events</h1>
+            <p class="page-subtitle">Balya Plaza Room 6-Markhansingh Street Opposite Mapema Park Along Ntare Road</p>
+        </div>
+
+        <div class="contact-section">
+            <h3>Contact Information</h3>
+            <div class="contact-info">
+                <p><strong>Phone:</strong> 0774014672, 0776634120</p>
+                <p><strong>Email:</strong> oandamasterevents@gmail.com</p>
+            </div>
+        </div>
+
+        <div class="inbox-section">
+            <h2>Sheet History</h2>
+            <div id="inboxList">
+                <p class="no-sheets">No saved scheduled sheets yet.</p>
+            </div>
+        </div>
+
+        <div id="printPaper" class="print-paper">
+            <h1>O&A MASTER EVENTS</h1>
+            <p class="subtitle">Daily Operations Till Sheet</p>
+            <div class="contact">
+                <p>Balya Plaza Room 6-Markhansingh Street Opposite Mapema Park Along Ntare Road</p>
+                <p>Phone: 0774014672, 0776634120 | Email: oandamasterevents@gmail.com</p>
+            </div>
+            <p><strong>Event:</strong> <span id="printEventName"></span></p>
+            <p><strong>Date:</strong> <span id="printDate"></span></p>
+            <p><strong>Location:</strong> <span id="printLocation"></span></p>
+            <p><strong>Contact:</strong> <span id="printContact"></span></p>
+            <table>
+                <tbody>
+                    <tr><th>Total Amount</th><td id="printTotalAmount">0.00</td></tr>
+                    <tr><th>Total Expenses</th><td id="printTotalExpenses">0.00</td></tr>
+                    <tr><th>Balance</th><td id="printBalance">0.00</td></tr>
+                </tbody>
+            </table>
+            <button onclick="window.print()" class="print-btn">Print Sheet</button>
+        </div>
+    </div>
+
+    <script>
+        const sheetStorageKey = 'oamasterevents_savedSheets';
+
+        function loadInbox() {
+            const inboxList = document.getElementById('inboxList');
+            const savedSheets = JSON.parse(localStorage.getItem(sheetStorageKey) || '[]');
+            inboxList.innerHTML = '';
+
+            if (!savedSheets.length) {
+                inboxList.innerHTML = '<p class="no-sheets">No saved scheduled sheets yet.</p>';
+                document.getElementById('printPaper').style.display = 'none';
+                return;
+            }
+
+            savedSheets.forEach((sheet, index) => {
+                const card = document.createElement('div');
+                card.className = 'sheet-history-card';
+                card.innerHTML = `
+                    <div class="sheet-history-header">
+                        <div class="sheet-history-title">O&A Master Events Daily Records Till Sheet</div>
+                        <div class="sheet-history-closed">Closed: ${sheet.closedAt}</div>
+                    </div>
+                    <div class="sheet-history-body">
+                        <p><strong>Event:</strong> ${sheet.eventName}</p>
+                        <p><strong>Date:</strong> ${sheet.date}</p>
+                        <p><strong>Location:</strong> ${sheet.location}</p>
+                        <p><strong>Balance:</strong> ${sheet.balance}</p>
+                        <button onclick="showPrintSheet(${index})">View / Print</button>
+                    </div>
+                `;
+                inboxList.appendChild(card);
+            });
+
+            document.getElementById('printPaper').style.display = 'none';
+        }
+
+        function showPrintSheet(index) {
+            const savedSheets = JSON.parse(localStorage.getItem(sheetStorageKey) || '[]');
+            const sheet = savedSheets[index];
+            if (!sheet) return;
+
+            document.getElementById('printEventName').textContent = sheet.eventName;
+            document.getElementById('printDate').textContent = sheet.date;
+            document.getElementById('printLocation').textContent = sheet.location;
+            document.getElementById('printContact').textContent = sheet.contactDetails;
+            document.getElementById('printTotalAmount').textContent = sheet.totalAmount;
+            document.getElementById('printTotalExpenses').textContent = sheet.totalExpenses;
+            document.getElementById('printBalance').textContent = sheet.balance;
+
+            document.getElementById('printPaper').style.display = 'block';
+            document.getElementById('printPaper').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function applySidebarState() {
+            const sidebar = document.querySelector('.sidebar');
+            const collapsed = localStorage.getItem('sidebarCollapsed') === 'true';
+            sidebar.classList.toggle('collapsed', collapsed);
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.querySelector('.sidebar');
+            sidebar.classList.toggle('collapsed');
+            localStorage.setItem('sidebarCollapsed', sidebar.classList.contains('collapsed'));
+        }
+
+        function logout() {
+            window.location.href = 'index.html';
+        }
+
+        // Initialize
+        loadInbox();
+        applySidebarState();
+    </script>
+</body>
+</html>

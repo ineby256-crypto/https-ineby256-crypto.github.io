@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O&A Master Events - Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at top left, #00ff7f 0%, #002200 40%, #000000 100%);
+            min-height: 100vh;
+            color: #e2f7ef;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: rgba(0, 50, 30, 0.95);
+            padding: 20px;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.4);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: width 0.3s ease;
+        }
+
+        .sidebar .sidebar-toggle {
+            background: transparent;
+            border: none;
+            color: #d9f7e1;
+            cursor: pointer;
+            margin-bottom: 20px;
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+            font-size: 1.2rem;
+        }
+
+        .sidebar .sidebar-toggle i {
+            font-size: 1.2rem;
+        }
+
+        .sidebar h1 {
+            font-size: 1.8rem;
+            margin: 0 0 10px;
+            color: #ccffdd;
+            font-weight: 900;
+            text-align: center;
+        }
+
+        .sidebar p {
+            margin: 0 0 30px;
+            color: #a7ffca;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .sidebar nav {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .sidebar .nav-btn {
+            background: linear-gradient(135deg, #009966, #003300);
+            border: 1px solid rgba(255,255,255,0.12);
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+            padding: 15px 20px;
+            font-weight: 700;
+            border-radius: 18px;
+            color: #d9f7e1;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .sidebar .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
+            background: linear-gradient(135deg, #00ff7f, #33cc99);
+            color: #002200;
+        }
+
+        .sidebar .nav-btn.active {
+            background: linear-gradient(135deg, #00ff7f, #33cc99);
+            color: #002200;
+        }
+
+        .sidebar .nav-btn.logout-btn {
+            background: linear-gradient(135deg, #cc3333, #660000);
+        }
+
+        .sidebar .nav-btn.logout-btn:hover {
+            background: linear-gradient(135deg, #ff4d4d, #cc0000);
+            color: #fff;
+        }
+
+        .sidebar .nav-btn i {
+            margin-right: 10px;
+        }
+
+        .sidebar.collapsed {
+            width: 80px;
+        }
+
+        .sidebar.collapsed h1,
+        .sidebar.collapsed p {
+            display: none;
+        }
+
+        .sidebar.collapsed nav {
+            gap: 8px;
+        }
+
+        .sidebar.collapsed .nav-btn {
+            padding: 12px;
+        }
+
+        .sidebar.collapsed .nav-btn span {
+            display: none;
+        }
+
+        .main-content {
+            flex: 1;
+            display: block;
+            padding: 20px;
+        }
+
+        .left-section {
+            flex: 1;
+            padding-right: 20px;
+        }
+
+        .top-panel-row {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 25px;
+        }
+
+        .right-section {
+            display: none;
+        }
+
+        .date-time-box {
+            background: rgba(0, 60, 30, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid rgba(0,255,128,0.2);
+            margin-bottom: 20px;
+        }
+
+        .date-time-box div {
+            color: #d9ffea;
+            font-size: 1.2rem;
+            margin: 10px 0;
+            font-weight: 600;
+        }
+
+        .welcome-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .welcome-section h2 {
+            font-size: 2.5rem;
+            color: #eafcf4;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .welcome-section p {
+            font-size: 1.2rem;
+            color: #b8f8d4;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .service-card {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            background: rgba(0, 40, 20, 0.95);
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid rgba(0,255,128,0.14);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            border-color: #00ff7f;
+        }
+
+        .service-card img {
+            width: 100%;
+            height: 200px;
+            border-radius: 15px;
+            object-fit: cover;
+            border: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .service-card h3 {
+            margin: 0;
+            font-size: 1.3rem;
+            color: #d6ffeb;
+            font-weight: 600;
+        }
+
+        .service-card p {
+            margin: 0;
+            line-height: 1.6;
+            color: #b8f8d4;
+            font-size: 0.95rem;
+        }
+
+        .contact-section {
+            margin-top: 30px;
+            text-align: center;
+            background: rgba(0, 60, 30, 0.95);
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid rgba(0,255,128,0.2);
+        }
+
+        .contact-section h3 {
+            color: #ccffdd;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .contact-info {
+            color: #cdeed2;
+        }
+
+        .contact-info p {
+            margin: 5px 0;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 10px;
+            }
+
+            .sidebar nav {
+                flex-direction: row;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .main-content {
+                flex-direction: column;
+            }
+
+            .left-section {
+                padding-right: 0;
+                padding-bottom: 20px;
+            }
+
+            .right-section {
+                width: 100%;
+            }
+
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-section h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle sidebar"><i class="fas fa-bars"></i></button>
+        <h1>O&A Master Events</h1>
+        <p>Professional Event Management Services</p>
+        <nav>
+            <a href="home.html" class="nav-btn active"><i class="fas fa-home"></i><span>Home</span></a>
+            <a href="daily-sheet.html" class="nav-btn"><i class="fas fa-calendar-day"></i><span>Daily Sheet</span></a>
+            <a href="inbox.html" class="nav-btn"><i class="fas fa-inbox"></i><span>Inbox</span></a>
+            <a href="#" class="nav-btn logout-btn" onclick="logout(); return false;"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <div class="top-panel-row">
+            <div class="date-time-box">
+                <div id="currentDate"></div>
+                <div id="currentTime"></div>
+            </div>
+        </div>
+        <div class="left-section">
+            <section class="welcome-section">
+                <h2>Welcome to O&A Master Events</h2>
+                <p>Discover our full service events portfolio. We deliver modern event support for every occasion with professional equipment and expert coordination.</p>
+            </section>
+
+            <section class="service-grid">
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80" alt="Digital Printing">
+                    <div>
+                        <h3>Digital Printing</h3>
+                        <p>High-quality digital printing services using Konica Minolta Big Printer for banners, leaflets, tickets, and branding materials that make your event stand out with vibrant colors and sharp details.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1519671482677-47a83eae3d3d?auto=format&fit=crop&w=800&q=80" alt="Photography">
+                    <div>
+                        <h3>Photography</h3>
+                        <p>Professional photography services using Canon R6 Mark II camera to capture atmosphere, guests, and memorable moments with polished visual storytelling for your events.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&fit=crop&w=800&q=80" alt="Drone Cameras">
+                    <div>
+                        <h3>Drone Cameras</h3>
+                        <p>Aerial photography and videography using DJI Mini 2 drone to capture stunning bird's eye views, event layouts, and dynamic footage for promotional materials.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=800&q=80" alt="Public Address System">
+                    <div>
+                        <h3>Public Address System</h3>
+                        <p>Powerful Line Array System with Admark Bases for crisp announcements, music playback, and comprehensive event audio coverage that fills any space with clear sound.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&q=80" alt="Laminating">
+                    <div>
+                        <h3>Laminating</h3>
+                        <p>Professional laminating services for documents, posters, and materials to protect them from wear and tear, ensuring they look professional and last longer.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1517133344481-40f319cf2ca2?auto=format&fit=crop&w=800&q=80" alt="Heavy Duty Generator">
+                    <div>
+                        <h3>Heavy Duty Generator</h3>
+                        <p>Reliable 65VA Automatic Generator providing uninterrupted power backup to keep your event running smoothly, even in remote locations or during power outages.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80" alt="Mega Tent">
+                    <div>
+                        <h3>Mega Tent</h3>
+                        <p>Large-scale mega tents for event venues, providing shelter and creating impressive spaces for gatherings, ceremonies, and celebrations of all sizes.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80" alt="Event Planning">
+                    <div>
+                        <h3>Event Planning</h3>
+                        <p>Comprehensive event planning services including logistics coordination, vendor management, timeline creation, and on-site management for seamless execution.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80" alt="Dealers in Equipment">
+                    <div>
+                        <h3>Dealers in Event Equipment</h3>
+                        <p>Authorized dealers for premium event equipment including sound systems, lighting, staging, and audiovisual gear to meet all your event technology needs.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="contact-section">
+                <h3>Contact Information</h3>
+                <div class="contact-info">
+                    <p><strong>Address:</strong> Balya Plaza Room 6-Markhansingh Street Opposite Mapema Park Along Ntare Road</p>
+                    <p><strong>Phone:</strong> 0774014672, 0776634120</p>
+                    <p><strong>Email:</strong> oandamasterevents@gmail.com</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        function updateDateTime() {
+            const now = new Date();
+            const day = String(now.getDate()).padStart(2, '0');
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const year = now.getFullYear();
+            const dateString = `${day}/${month}/${year}`;
+            const timeOptions = { hour: '2-digit', minute: '2-digit', second: '2-digit' };
+            document.getElementById('currentDate').textContent = dateString;
+            document.getElementById('currentTime').textContent = now.toLocaleTimeString('en-US', timeOptions);
+        }
+
+        // Update date and time every second
+        setInterval(updateDateTime, 1000);
+        updateDateTime(); // Initial call
+        applySidebarState();
+
+        function applySidebarState() {
+            const sidebar = document.querySelector('.sidebar');
+            const collapsed = localStorage.getItem('sidebarCollapsed') === 'true';
+            sidebar.classList.toggle('collapsed', collapsed);
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.querySelector('.sidebar');
+            sidebar.classList.toggle('collapsed');
+            localStorage.setItem('sidebarCollapsed', sidebar.classList.contains('collapsed'));
+        }
+
+        function toggleProfileMenu() {
+            const menu = document.getElementById('profileMenu');
+            menu.classList.toggle('show');
+        }
+
+        function logout() {
+            window.location.href = 'index.html';
+        }
+
+        function closeProfileMenu() {
+            const menu = document.getElementById('profileMenu');
+            menu.classList.remove('show');
+        }
+
+        // Close menu when clicking outside
+        document.addEventListener('click', function(e) {
+            const profileSection = document.querySelector('.profile-section');
+            if (!profileSection.contains(e.target)) {
+                closeProfileMenu();
+            }
+        });
+    </script>
+</body>
+</html>
